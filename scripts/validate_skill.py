@@ -90,7 +90,11 @@ def _check_links(path: Path, root: Path, errors: list[str]) -> None:
         target = target.split("#", 1)[0]
         if not target:
             continue
-        if not (path.parent / target).resolve().exists():
+        resolved = (path.parent / target).resolve()
+        if not resolved.is_relative_to(root):
+            errors.append(f"{path.relative_to(root)}: link target escapes the skill folder: {raw}")
+            continue
+        if not resolved.exists():
             errors.append(f"{path.relative_to(root)}: link target does not exist: {raw}")
     for ref in sorted(set(re.findall(r"`((?:references|scripts|assets)/[^`\s]+)`", text))):
         if not (root / ref).exists():

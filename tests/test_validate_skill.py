@@ -84,6 +84,23 @@ class ValidateSkillTests(unittest.TestCase):
             write(root / "README.md", "[Guide](docs/missing.md)\n")
             self.assertTrue(any("link target does not exist" in e for e in validate_skill(root)))
 
+    def test_link_escaping_skill_folder_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            write(base / "outside.md", "# Outside\n")
+            root = make_skill(base)
+            write(root / "README.md", "[Neighbor](../outside.md)\n")
+            errors = validate_skill(root)
+            self.assertTrue(any("escapes the skill folder" in e for e in errors), errors)
+
+    def test_parent_link_resolving_inside_skill_folder_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_skill(Path(tmp))
+            write(root / "README.md", "# Readme\n")
+            write(root / "references" / "guide.md", "# Guide\n")
+            write(root / "SKILL.md", "---\nname: explain-like-im-5\ndescription: Plain English.\n---\n\n[Back](references/../README.md)\n")
+            self.assertEqual(validate_skill(root), [])
+
     def test_links_inside_fenced_examples_are_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = make_skill(Path(tmp), body="Example:\n~~~markdown\n![](missing.png)\n~~~")

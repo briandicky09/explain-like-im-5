@@ -79,6 +79,20 @@ class PackageSkillTests(unittest.TestCase):
             self.assertIn("explain-like-im-5/references/word-swaps.md", names)
             self.assertFalse(any(name.startswith("explain-like-im-5/evals/") for name in names))
 
+    def test_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            secret = base / "secret.txt"
+            secret.write_text("top-secret\n", encoding="utf-8")
+            root = make_skill(base / "src")
+            link = root / "references" / "leak.md"
+            try:
+                link.symlink_to(secret)
+            except OSError as exc:
+                self.skipTest(f"symlinks unavailable in this environment: {exc}")
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                build_package(root, base / "dist")
+
 
 if __name__ == "__main__":
     unittest.main()

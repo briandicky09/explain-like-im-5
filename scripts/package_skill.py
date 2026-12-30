@@ -16,15 +16,25 @@ FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 
 
 def _skill_files(root: Path) -> list[Path]:
-    files = [root / name for name in INCLUDE_FILES if (root / name).is_file()]
+    files: list[Path] = []
+    for name in INCLUDE_FILES:
+        entry = root / name
+        if entry.is_symlink():
+            raise ValueError(f"symlinks are not allowed in skill package: {entry.relative_to(root).as_posix()}")
+        if entry.is_file():
+            files.append(entry)
     for dirname in INCLUDE_DIRS:
         folder = root / dirname
+        if folder.is_symlink():
+            raise ValueError(f"symlinks are not allowed in skill package: {folder.relative_to(root).as_posix()}")
         if folder.is_dir():
-            files.extend(
-                p
-                for p in sorted(folder.rglob("*"))
-                if p.is_file() and not p.name.startswith(".")
-            )
+            for p in sorted(folder.rglob("*")):
+                if p.name.startswith("."):
+                    continue
+                if p.is_symlink():
+                    raise ValueError(f"symlinks are not allowed in skill package: {p.relative_to(root).as_posix()}")
+                if p.is_file():
+                    files.append(p)
     return sorted(files)
 
 

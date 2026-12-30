@@ -54,7 +54,21 @@ No claim is made about which cause is true, because the project has not been ins
 >
 > Watch out: a rate limit is not the same as a quota. A rate limit is about speed (requests per minute); a quota is about total use (requests per month).
 
-## 4. Rewrite a sentence with exact constraints
+## 4. Explain a precision pair
+
+**Request**
+
+> What is the difference between latency and throughput?
+
+**Answer**
+
+> **Latency** is how long a single request takes from start to finish. For example, an API call that takes 120 ms to return a response has a latency of 120 ms.
+>
+> **Throughput** is how many requests a system finishes in a given time. For example, a service that handles 500 requests per second has a throughput of 500 requests per second.
+>
+> Both terms stay because they measure different things. You can have low latency with low throughput (one fast request at a time), or high throughput with higher latency (many requests processed in parallel, even if each one takes longer).
+
+## 5. Rewrite a sentence with exact constraints
 
 **Before**
 
@@ -66,7 +80,7 @@ No claim is made about which cause is true, because the project has not been ins
 
 The number of failures, the "in a row" condition, and the 10-second interval are kept. "Terminate" becomes "stops"; "consecutive" becomes "in a row".
 
-## 5. What not to do
+## 6. What not to do
 
 **Too vague**
 

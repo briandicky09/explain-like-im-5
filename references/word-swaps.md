@@ -76,6 +76,14 @@ Some terms are the shortest accurate label for a real thing. Keep them, define t
 - **token vs session vs cookie:** a token is a string presented as proof of identity or permission; a session is server-side state for one user; a cookie is a small piece of data the browser stores and sends with requests.
 - **context window:** the amount of text a language model can consider at one time.
 - **embedding:** a list of numbers that represents the meaning of text or another item, used for search, grouping, and similarity.
+- **RAG (retrieval-augmented generation):** fetching relevant facts or documents from a separate source and adding them to the prompt so a model answers from that source.
+- **hallucination:** an answer where a model states false or invented facts as if they were true.
+- **grounding:** tying a model's answer to verifiable source material, such as retrieved documents or tool output.
+- **prompt injection:** untrusted text hidden inside a document, page, or user input that tries to override the model's instructions.
+- **fine-tuning:** training an existing model further on a smaller, task-specific dataset so it follows a domain's style or rules more closely.
+- **AI agent (agent):** a system that lets a model plan steps, call tools, and read tool results until a task finishes or stops.
+- **temperature:** a setting that controls how predictable or varied a model's word choices are; lower values give steadier answers.
+- **evaluation (benchmark):** a repeatable set of test tasks and checks used to measure how well a model or system performs after a change.
 - **stateless vs stateful:** a stateless service keeps no memory of past requests; a stateful service does.
 
 ## Edits that make a sentence clearer

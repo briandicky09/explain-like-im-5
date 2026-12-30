@@ -75,3 +75,5 @@ python scripts/package_skill.py . dist
 ## License
 
 MIT
+
+For maintainers cutting a release, see [RELEASING.md](RELEASING.md).
